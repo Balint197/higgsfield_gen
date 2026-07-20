@@ -1,0 +1,408 @@
+:root {
+  color-scheme: light;
+  --ink: #1d252c;
+  --muted: #60717f;
+  --line: #c9d4dc;
+  --panel: #ffffff;
+  --paper: #eef3f5;
+  --ok: #1f7a57;
+  --bad: #a13a32;
+  --dry: #596b9b;
+  --spend: #9a5b18;
+  --focus: #0f6cbd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+a {
+  color: #0f5f88;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+code {
+  color: #25313a;
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 18px;
+  background: #22313b;
+  color: #e6edf1;
+  border-bottom: 4px solid #d49b39;
+}
+
+.brand {
+  color: #fff;
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.scope {
+  color: #b8c8d1;
+  font-size: 13px;
+}
+
+.account-status {
+  margin-left: auto;
+  color: #f0d7a8;
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid.two {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 15px;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: #7b5a23;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.panel-intro {
+  max-width: 54ch;
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.generation-panel {
+  border-top: 4px solid #d49b39;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.matrix-note {
+  margin: 0;
+  border-left: 3px solid #d49b39;
+  padding: 8px 10px;
+  background: #f8f4e9;
+  color: #594a31;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.model-details {
+  min-height: 58px;
+  border-left: 3px solid #7f93a0;
+  padding: 8px 10px;
+  background: #f4f7f8;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.model-details:empty {
+  display: none;
+}
+
+.model-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+
+.model-facts {
+  margin: 0;
+}
+
+.field-note {
+  color: #71828e;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.estimate-output {
+  min-height: 19px;
+  color: #3f5360;
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.estimate-output:empty {
+  min-height: 0;
+}
+
+.estimate-warning {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.inline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.path-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.check input {
+  width: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 8px 11px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button.quiet {
+  background: #e8eef2;
+  border-color: #cad7df;
+  color: #22313b;
+}
+
+.button.spend {
+  background: #8f5416;
+  color: #fff;
+}
+
+.button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.ok {
+  background: var(--ok);
+}
+
+.badge.bad {
+  background: var(--bad);
+}
+
+.badge.dry {
+  background: var(--dry);
+}
+
+.badge.spend {
+  background: var(--spend);
+}
+
+.checks {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef3f5;
+  color: #506472;
+  font-size: 12px;
+  position: sticky;
+  top: 0;
+}
+
+video {
+  display: block;
+  width: 150px;
+  max-height: 260px;
+  margin-top: 6px;
+  background: #111;
+}
+
+.command {
+  display: block;
+  max-width: 620px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.joblog {
+  min-height: 0;
+  max-height: 220px;
+  overflow: auto;
+  margin: 10px 0 0;
+  padding: 8px;
+  background: #172027;
+  color: #d7e4ea;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+
+.joblog:empty {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .grid.two,
+  .inline,
+  .path-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar,
+  .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-status {
+    margin-left: 0;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hfg"
+version = "0.1.0"
+description = "Generate complete Higgsfield video and actor recreation matrices."
+authors = [
+    { name = "Balint197" },
+]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["higgsfield", "video-generation", "automation", "fastapi", "cli"]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "jinja2>=3.1",
+    "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx2>=0.28",
+    "pytest>=8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Balint197/higgsfield_gen"
+Repository = "https://github.com/Balint197/higgsfield_gen"
+Issues = "https://github.com/Balint197/higgsfield_gen/issues"
+
+[project.scripts]
+hfg = "hfg.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hfg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

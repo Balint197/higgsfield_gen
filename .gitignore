@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+build/
+dist/
+
+# Local hfg data
+hfg.toml
+docs/
+fixtures/
+runs/
+server.*.log
+
+# Local tools and environment
+.env
+.env.*
+!.env.example
+.agents/
+.claude/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

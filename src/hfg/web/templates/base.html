@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}hfg{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='app.css') }}?v={{ asset_version }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">hfg</a>
+    <span class="scope">Local operator dashboard</span>
+    <span class="account-status" data-account aria-live="polite">Credits loading...</span>
+  </header>
+  <main class="shell">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', path='app.js') }}?v={{ asset_version }}"></script>
+</body>
+</html>

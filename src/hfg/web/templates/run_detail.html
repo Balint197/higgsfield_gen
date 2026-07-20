@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ run_id }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Generation manifest</p>
+      <h1>{{ run_id }}</h1>
+      <code>{{ run_dir }}</code>
+    </div>
+    <span class="badge dry">{{ rows|length }} generations</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Row</th><th>Video</th><th>Actor</th><th>Variant</th><th>Status</th>
+          <th>Model</th><th>Result</th><th>Command</th><th>Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td><code>{{ row.row_id }}</code></td>
+          <td><code>{{ row.source_video }}</code></td>
+          <td><code>{{ row.actor_image }}</code></td>
+          <td>{{ row.variant }}</td>
+          <td><span class="badge {{ 'ok' if row.status == 'succeeded' else 'dry' if row.status == 'planned' else 'bad' }}">{{ row.status }}</span></td>
+          <td><code>{{ row.model }}</code></td>
+          <td>
+            {% if row.result_url %}
+            <a href="{{ row.result_url }}">result</a>
+            <video controls src="{{ row.result_url }}"></video>
+            {% endif %}
+          </td>
+          <td><code class="command">{{ row.command }}</code></td>
+          <td>{{ row.error or '' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9">No generations found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

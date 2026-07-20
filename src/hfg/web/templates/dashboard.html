@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}hfg dashboard{% endblock %}
+{% block content %}
+<section class="grid two">
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Local readiness</p>
+        <h1>Recreation console</h1>
+      </div>
+      <span class="badge {{ 'ok' if doctor.ok else 'bad' }}">{{ 'ready' if doctor.ok else 'check setup' }}</span>
+    </div>
+    <p class="panel-intro">Build a complete reference matrix. Every generation gets one source video, one actor image, and the shared prompt.</p>
+    <ul class="checks">
+      {% for message in doctor.messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    <button class="button quiet" data-doctor>Run doctor</button>
+    <pre class="joblog" data-doctor-log></pre>
+  </div>
+
+  <div class="panel generation-panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Video × actor × variants</p>
+        <h2>Generate recreations</h2>
+      </div>
+      <span class="badge dry">dry-run default</span>
+    </div>
+    <form class="stack" data-generate-form>
+      <label>Video model
+        <select name="model" data-model-select="generate" disabled required>
+          <option value="">Loading models...</option>
+        </select>
+      </label>
+      <div class="model-details" data-model-details="generate" aria-live="polite"></div>
+      <label>Prompt
+        <textarea name="prompt" rows="6" required>{{ default_prompt }}</textarea>
+      </label>
+      <label>Video folder
+        <span class="path-picker">
+          <input name="video_dir" required placeholder="fixtures/videos">
+          <button class="button quiet" type="button" data-pick-folder="video_dir" data-title="Select video folder">Browse</button>
+        </span>
+      </label>
+      <label>Actor image folder
+        <span class="path-picker">
+          <input name="actor_dir" required placeholder="fixtures/persona">
+          <button class="button quiet" type="button" data-pick-folder="actor_dir" data-title="Select actor image folder">Browse</button>
+        </span>
+      </label>
+      <label>Variants<input name="variants" type="number" min="1" value="1" required></label>
+      <p class="matrix-note">One job = this prompt + one video + one actor. Folder size is not a per-job reference limit.</p>
+      <label class="check"><input name="dry_run" type="checkbox" checked> Dry-run only</label>
+      <div class="form-actions">
+        <button class="button quiet" type="button" data-estimate="generate" disabled>Estimate matrix</button>
+        <button class="button spend" type="submit" data-generation-submit disabled>Generate</button>
+      </div>
+      <div class="estimate-output" data-estimate-output="generate" aria-live="polite"></div>
+    </form>
+    <pre class="joblog" data-generation-log></pre>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Durable manifests</p>
+      <h2>Recent runs</h2>
+    </div>
+    <a class="button quiet" href="/api/runs">JSON</a>
+  </div>
+  <div class="table-wrap" data-runs-table>
+    <table>
+      <thead><tr><th>Run</th><th>Generations</th><th>Path</th></tr></thead>
+      <tbody>
+        {% for run in runs %}
+        <tr>
+          <td><a href="/runs/{{ run.run_id }}">{{ run.run_id }}</a></td>
+          <td>{{ run.generation_count }}</td>
+          <td><code>{{ run.path }}</code></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No runs yet. Estimate a matrix above to check its size.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
